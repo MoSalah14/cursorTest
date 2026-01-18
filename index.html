@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="shimaaApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Love - Shimaa</title>
+    
+    <!-- AngularJS CDN -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-animate.min.js"></script>
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body ng-controller="LovePageController">
+    <!-- Static Floating decorative elements -->
+    <div class="floating-element heart" ng-repeat="element in floatingElements" 
+         ng-if="element.type === 'heart' || element.type === 'star'"
+         ng-style="{'left': element.left, 'top': element.top, 'animation-delay': element.delay + 's'}">
+        {{element.emoji}}
+    </div>
+    
+    <div class="floating-element bubble" ng-repeat="element in floatingElements" 
+         ng-if="element.type === 'bubble'"
+         ng-style="{'left': element.left, 'top': element.top, 'animation-delay': element.delay + 's'}">
+    </div>
+
+    <!-- Dynamic Floating elements -->
+    <floating-element ng-repeat="element in dynamicElements" element="element"></floating-element>
+
+    <header>
+        <h1>{{lovedOne.title}}</h1>
+        <p class="subtitle">{{lovedOne.subtitle}}</p>
+    </header>
+
+    <div class="container">
+        <div class="message-card">
+            <message-card 
+                loved-one="lovedOne" 
+                messages="messages" 
+                signature="signature"
+                closing-message="closingMessage">
+            </message-card>
+        </div>
+    </div>
+
+    <!-- AngularJS Application -->
+    <script src="app.js"></script>
+</body>
+</html>

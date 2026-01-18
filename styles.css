@@ -1,0 +1,324 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 15s ease infinite;
+    position: relative;
+}
+
+@keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* Floating decorative elements */
+.floating-element {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.7;
+    animation: float 6s ease-in-out infinite;
+}
+
+.heart {
+    color: #ff6b9d;
+    font-size: 2rem;
+    animation: float 6s ease-in-out infinite, pulse 2s ease-in-out infinite;
+}
+
+.star {
+    color: #ffd700;
+    font-size: 1.5rem;
+    animation: float 8s ease-in-out infinite, twinkle 3s ease-in-out infinite;
+}
+
+.bubble {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    animation: float 10s ease-in-out infinite, bubbleRise 8s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(10deg); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+}
+
+@keyframes twinkle {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+}
+
+@keyframes bubbleRise {
+    0% { transform: translateY(0) scale(1); opacity: 0.3; }
+    50% { transform: translateY(-50px) scale(1.2); opacity: 0.6; }
+    100% { transform: translateY(-100px) scale(0.8); opacity: 0; }
+}
+
+/* Header */
+header {
+    text-align: center;
+    padding: 2rem 1rem;
+    animation: fadeInDown 1s ease-out;
+}
+
+@keyframes fadeInDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 {
+    font-size: 3.5rem;
+    color: white;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.3);
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: rgba(255, 255, 255, 0.95);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    font-weight: 300;
+}
+
+/* Main content */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+}
+
+.message-card {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 30px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: fadeInUp 1.2s ease-out 0.3s both;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.message-card:hover {
+    transform: scale(1.02);
+}
+
+.message-card::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    animation: shine 3s infinite;
+}
+
+@keyframes shine {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.name-highlight {
+    font-size: 2.5rem;
+    background: linear-gradient(135deg, #667eea, #764ba2, #f093fb, #4facfe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    display: inline-block;
+    margin: 1rem 0;
+    animation: gradientText 3s ease infinite;
+    background-size: 200% 200%;
+}
+
+@keyframes gradientText {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+
+.message-content {
+    font-size: 1.2rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: center;
+    margin-top: 1.5rem;
+}
+
+.message-content p {
+    margin-bottom: 1.5rem;
+    animation: fadeIn 1s ease-out 0.6s both;
+}
+
+.message-content p:nth-child(2) {
+    animation-delay: 0.8s;
+}
+
+.message-content p:nth-child(3) {
+    animation-delay: 1s;
+}
+
+.message-content p:nth-child(4) {
+    animation-delay: 1.2s;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.signature {
+    text-align: right;
+    margin-top: 2rem;
+    font-style: italic;
+    color: #667eea;
+    font-size: 1.1rem;
+    font-weight: 600;
+    animation: fadeIn 1s ease-out 1.4s both;
+}
+
+.closing-message {
+    font-weight: 600;
+    color: #764ba2;
+    margin-top: 2rem;
+}
+
+/* Decorative corner elements */
+.corner-decoration {
+    position: absolute;
+    font-size: 4rem;
+    opacity: 0.2;
+    color: #ff6b9d;
+}
+
+.corner-decoration.top-left {
+    top: 20px;
+    left: 20px;
+    animation: rotate 20s linear infinite;
+}
+
+.corner-decoration.top-right {
+    top: 20px;
+    right: 20px;
+    animation: rotate 15s linear infinite reverse;
+}
+
+.corner-decoration.bottom-left {
+    bottom: 20px;
+    left: 20px;
+    animation: rotate 18s linear infinite;
+}
+
+.corner-decoration.bottom-right {
+    bottom: 20px;
+    right: 20px;
+    animation: rotate 22s linear infinite reverse;
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+/* Angular animations */
+.message-card.ng-enter {
+    animation: fadeInUp 1.2s ease-out;
+}
+
+.message-content p.ng-enter {
+    animation: fadeIn 1s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    h1 {
+        font-size: 2.5rem;
+    }
+
+    .subtitle {
+        font-size: 1.2rem;
+    }
+
+    .message-card {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .name-highlight {
+        font-size: 2rem;
+    }
+
+    .message-content {
+        font-size: 1rem;
+    }
+
+    .container {
+        padding: 1rem;
+    }
+
+    .corner-decoration {
+        font-size: 2.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 2rem;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+    }
+
+    .message-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .name-highlight {
+        font-size: 1.5rem;
+    }
+
+    .message-content {
+        font-size: 0.95rem;
+    }
+}
